@@ -40,12 +40,12 @@ services:
       - back-tier
 
   redis:
-    image: redis:alpine
+    image: docker.io/library/redis:alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
     networks:
       - back-tier
 
   db:
-    image: postgres:9.4
+    image: docker.io/library/postgres:9.6.24@sha256:caddd35b05cdd56c614ab1f674e63be778e0abdf54e71a7507ff3e28d4902698
     environment:
       POSTGRES_USER: "postgres"
       POSTGRES_PASSWORD: "postgres"
