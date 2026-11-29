@@ -6,7 +6,7 @@
 
 services:
   vote:
-    image: dockersamples/examplevotingapp_vote
+    image: docker.io/dockersamples/examplevotingapp_vote:latest@sha256:7102d3b952ec84e3541ee12e7217e320c52aed60b13501c3158f46376a907466
     depends_on:
       redis:
         condition: service_healthy 
@@ -17,7 +17,7 @@ services:
       - back-tier
 
   result:
-    image: dockersamples/examplevotingapp_result
+    image: docker.io/dockersamples/examplevotingapp_result:latest@sha256:06c50992ab258e1d83406784040842bb920f6938eabac19261e7ec634f878935
     depends_on:
       db:
         condition: service_healthy 
@@ -28,7 +28,7 @@ services:
       - back-tier
 
   worker:
-    image: dockersamples/examplevotingapp_worker
+    image: docker.io/dockersamples/examplevotingapp_worker:latest@sha256:c8a8571065479c12567e8e440836e543d185c678cd4781a32b100f71e8f39c86
     depends_on:
       redis:
         condition: service_healthy 
@@ -38,7 +38,7 @@ services:
       - back-tier
 
   redis:
-    image: redis:alpine
+    image: docker.io/library/redis:alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
     volumes:
       - "./healthchecks:/healthchecks"
     healthcheck:
@@ -48,7 +48,7 @@ services:
       - back-tier
 
   db:
-    image: postgres:15-alpine
+    image: docker.io/library/postgres:15-alpine@sha256:71280c83ff4f237f613c69f706729310e1ab65f70f6c06824bc53ba6b7480875
     environment:
       POSTGRES_USER: "postgres"
       POSTGRES_PASSWORD: "postgres"
