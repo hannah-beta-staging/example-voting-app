@@ -15,7 +15,7 @@ spec:
         app: result
     spec:
       containers:
-      - image: dockersamples/examplevotingapp_result
+      - image: docker.io/dockersamples/examplevotingapp_result:latest@sha256:06c50992ab258e1d83406784040842bb920f6938eabac19261e7ec634f878935
         name: result
         ports:
         - containerPort: 80
